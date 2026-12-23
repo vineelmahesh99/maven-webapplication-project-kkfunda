@@ -1,52 +1,56 @@
-import java.util.Scanner;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milky Mahesh 7 Star Hotels</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Milky Mahesh 7 Star Hotels</h1>
+        <p>Experience Unmatched Luxury & Royal Hospitality</p>
+    </header>
 
-public class MilkyMaheshHotel {
+    <main>
+        <section class="suites">
+            <div class="card">
+                <h2>Royal Suite</h2>
+                <p>Panoramic city views with private butler service.</p>
+                <span class="price">$1,200 / night</span>
+            </div>
+            <div class="card">
+                <h2>Presidential Penthouse</h2>
+                <p>Private infinity pool, helipad access, and dining lounge.</p>
+                <span class="price">$2,500 / night</span>
+            </div>
+            <div class="card">
+                <h2>Skyline Villa</h2>
+                <p>Two-story luxury glass villa with private spa.</p>
+                <span class="price">$4,000 / night</span>
+            </div>
+        </section>
 
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
+        <section class="booking-form">
+            <h2>Reserve Your Stay</h2>
+            <form action="/book" method="POST">
+                <label for="guestName">Guest Full Name</label>
+                <input type="text" id="guestName" name="guestName" required placeholder="Enter your name">
 
-        String hotelName = "Milky Mahesh 7 Star Hotels";
-        String[] roomTypes = {"Royal Suite", "Presidential Penthouse", "Skyline Villa"};
-        double[] roomPrices = {1200.00, 2500.00, 4000.00};
+                <label for="suite">Select Luxury Suite</label>
+                <select id="suite" name="suite">
+                    <option value="Royal Suite - 1200">Royal Suite ($1,200/night)</option>
+                    <option value="Presidential Penthouse - 2500">Presidential Penthouse ($2,500/night)</option>
+                    <option value="Skyline Villa - 4000">Skyline Villa ($4,000/night)</option>
+                </select>
 
-        System.out.println("==========================================");
-        System.out.println("  Welcome to " + hotelName);
-        System.out.println("==========================================");
-        System.out.println("Available Luxury Suites (Per Night):");
+                <label for="nights">Number of Nights</label>
+                <input type="number" id="nights" name="nights" min="1" value="1" required>
 
-        for (int i = 0; i < roomTypes.length; i++) {
-            System.out.println((i + 1) + ". " + roomTypes[i] + " - $" + roomPrices[i]);
-        }
-
-        System.out.print("\nEnter the room number you wish to book (1-3): ");
-        int choice = scanner.nextInt();
-
-        if (choice < 1 || choice > 3) {
-            System.out.println("Invalid selection. Please restart and choose a valid suite.");
-            scanner.close();
-            return;
-        }
-
-        System.out.print("Enter number of nights: ");
-        int nights = scanner.nextInt();
-
-        scanner.nextLine(); // Clear buffer
-        System.out.print("Enter Guest Name: ");
-        String guestName = scanner.nextLine();
-
-        String selectedRoom = roomTypes[choice - 1];
-        double totalCost = roomPrices[choice - 1] * nights;
-
-        System.out.println("\n----------- BOOKING CONFIRMATION -----------");
-        System.out.println("Hotel      : " + hotelName);
-        System.out.println("Guest Name : " + guestName);
-        System.out.println("Suite      : " + selectedRoom);
-        System.out.println("Duration   : " + nights + " night(s)");
-        System.out.println("Total Bill : $" + totalCost);
-        System.out.println("Status     : Confirmed - VIP Concierge Assigned");
-        System.out.println("--------------------------------------------");
-
-        scanner.close();
-    }
-}
+                <button type="submit">Confirm VIP Booking</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
 
